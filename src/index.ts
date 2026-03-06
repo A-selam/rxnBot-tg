@@ -12,7 +12,12 @@ const PORT = config.port;
 const start = async () => {
   await connectDB();
 
-  app.use("/webhook", webhookCallback(bot, "express"));
+  app.use(
+    "/webhook",
+    webhookCallback(bot, "express", {
+      secretToken: config.webhookSecretToken,
+    }),
+  );
 
   app.get("/health", (_, res) => {
     res.send("OK");
@@ -21,7 +26,9 @@ const start = async () => {
   app.listen(PORT, async () => {
     console.log(`Server running on port ${PORT}`);
 
-    await bot.api.setWebhook(`${config.webhookUrl}/webhook`);
+    await bot.api.setWebhook(`${config.webhookUrl}/webhook`, {
+      secret_token: config.webhookSecretToken,
+    });
     console.log("Webhook set");
   });
 };

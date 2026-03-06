@@ -1,11 +1,12 @@
 import mongoose from "mongoose";
+import { config } from "../config/env";
 
 export const connectDB = async () => {
   try {
-    const uri = process.env.MONGO_URI!;
-    await mongoose.connect(uri);
+    await mongoose.connect(config.mongoUri);
     console.log("MongoDB connected");
   } catch (error) {
-    console.log(error);
+    console.error("MongoDB connection failed", error);
+    throw error;
   }
 };
